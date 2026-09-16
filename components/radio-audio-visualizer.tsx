@@ -16,7 +16,7 @@ export default function RadioAudioVisualizer({ mood }: { mood: RadioMood }) {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    const barColor = mood === "night" ? "rgba(143, 211, 255, 0.16)" : "rgba(15, 76, 129, 0.14)";
+    const barColor = mood === "night" ? "rgba(143, 211, 255, 0.2)" : "rgba(15, 76, 129, 0.18)";
 
     const resize = () => {
       canvas.width = canvas.clientWidth * window.devicePixelRatio;
@@ -62,7 +62,7 @@ export default function RadioAudioVisualizer({ mood }: { mood: RadioMood }) {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="pointer-events-none absolute inset-x-0 bottom-0 h-40 w-full sm:h-56"
+      className="pointer-events-none absolute inset-0 z-0 h-full w-full"
     />
   );
 }
