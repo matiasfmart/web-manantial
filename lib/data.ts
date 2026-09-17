@@ -676,6 +676,13 @@ const defaultPastoralTeam: PastoralMember[] = [
   { displayName: "Orlando Flores", role: "Evangelista" },
 ];
 
+/** Columna "image" en EquipoPastoral: nombre de archivo en public/images/pastoral o URL completa. */
+function resolvePastoralImage(rawValue: string | undefined): string | undefined {
+  const value = rawValue?.trim();
+  if (!value) return undefined;
+  return value.startsWith("http") ? value : `/images/pastoral/${value}`;
+}
+
 export async function getPastoralTeam(): Promise<PastoralMember[]> {
   const rows = await getSheetRows(SHEET_TABS.equipoPastoral);
   if (rows.length === 0) return defaultPastoralTeam;
@@ -683,6 +690,7 @@ export async function getPastoralTeam(): Promise<PastoralMember[]> {
     .map((r, index) => ({
       displayName: r.displayName,
       role: r.role,
+      image: resolvePastoralImage(r.image),
       order: Number(r.order) || index + 1,
     }))
     .sort((left, right) => (left.order ?? 0) - (right.order ?? 0));

@@ -335,6 +335,7 @@ firstVisitWhatsappMessage
 | `displayName` | Nombre de la persona o matrimonio |
 | `role` | Función en la iglesia |
 | `order` | Orden de aparición |
+| `image` | Opcional. Nombre del archivo de foto (por ejemplo `silvana.jpg`) o una URL completa (`https://...`) |
 
 ### Ofrendas
 
