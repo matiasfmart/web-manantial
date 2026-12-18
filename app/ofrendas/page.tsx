@@ -34,7 +34,7 @@ export default async function OfrendasPage() {
             Ver datos de transferencia
           </AnchorButtonLink>
         </div>
-        <p className="mt-7 max-w-2xl border-l border-ink/15 pl-4 text-sm italic text-ink/50">
+        <p className="mt-7 max-w-2xl border-l border-ink/15 pl-4 text-sm italic text-ink/60">
           {givingInfo.verse}
         </p>
       </section>
@@ -61,7 +61,7 @@ export default async function OfrendasPage() {
                   </svg>
                 </div>
                 <div>
-                  <h2 className="font-display text-2xl font-bold uppercase tracking-normal">
+                  <h2 className="font-display text-2xl font-semibold tracking-normal">
                     Mercado Pago
                   </h2>
                   <p className="mt-2 max-w-xl text-sm leading-relaxed text-ink/60">
@@ -75,7 +75,7 @@ export default async function OfrendasPage() {
                       Ofrendar con Mercado Pago
                     </ExternalButtonLink>
                   ) : !hasMercadoPagoAlias ? (
-                    <p className="mt-5 max-w-md border-l border-ink/15 pl-4 text-sm text-ink/55">
+                    <p className="mt-5 max-w-md border-l border-ink/15 pl-4 text-sm text-ink/60">
                       Mercado Pago no está disponible en este momento. Podés ofrendar por transferencia bancaria.
                     </p>
                   ) : null}
@@ -87,7 +87,7 @@ export default async function OfrendasPage() {
                         actionLabel="Copiar alias"
                         variant={hasMercadoPagoLink ? "secondary" : "primary"}
                       />
-                      <p className="mt-3 text-sm leading-relaxed text-ink/55">
+                      <p className="mt-3 text-sm leading-relaxed text-ink/60">
                         También podés buscar este alias desde Mercado Pago para enviar tu ofrenda.
                       </p>
                     </div>
@@ -104,7 +104,7 @@ export default async function OfrendasPage() {
                   </svg>
                 </div>
                 <div>
-                  <h2 className="font-display text-2xl font-bold uppercase tracking-normal">
+                  <h2 className="font-display text-2xl font-semibold tracking-normal">
                     Transferencia bancaria
                   </h2>
                   <p className="mt-2 max-w-xl text-sm leading-relaxed text-ink/60">
@@ -113,7 +113,7 @@ export default async function OfrendasPage() {
                   <div className="mt-6">
                     <BankTransferDetails details={givingInfo.bankTransfer} />
                   </div>
-                  <p className="mt-5 text-sm leading-relaxed text-ink/55">
+                  <p className="mt-5 text-sm leading-relaxed text-ink/60">
                     Si necesitás enviar el comprobante o hacer una consulta, escribinos a{" "}
                     <ExternalInteractiveLink href={`mailto:${churchInfo.email}`} className="text-brand">
                       {churchInfo.email}
@@ -145,7 +145,7 @@ export default async function OfrendasPage() {
           </div>
         </div>
 
-        <p className="mt-14 text-sm text-ink/50">
+        <p className="mt-14 text-sm text-ink/60">
           ¿Tenés dudas sobre tu ofrenda o necesitás un comprobante? Escribinos a{" "}
           <ExternalInteractiveLink href={`mailto:${churchInfo.email}`} className="text-brand">
             {churchInfo.email}

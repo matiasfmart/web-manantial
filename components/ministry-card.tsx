@@ -62,7 +62,7 @@ export default function MinistryCard({
         >
           <div className={isLight ? "text-ink/70" : "text-white/70"}>
             <span className="block font-semibold uppercase tracking-wide">{ministry.schedule}</span>
-            <span className="mt-1 block text-[11px]">{location}</span>
+            <span className="mt-1 block text-xs">{location}</span>
           </div>
           <span
             className={`opacity-100 transition sm:opacity-0 sm:group-hover:opacity-100 ${

@@ -76,7 +76,7 @@ export default function WeeklySchedule({
                   +
                 </span>
               </button>
-              <div className={`grid transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
+              <div className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out-strong ${isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
                 <div className="overflow-hidden">
                   <div className="divide-y divide-line border-t border-line">
                     {group.services.map((service) => <ScheduleRow key={`${service.label}-${service.time}`} service={service} />)}

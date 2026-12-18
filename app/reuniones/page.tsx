@@ -71,7 +71,7 @@ export default async function ReunionesPage() {
           <h2 className="mt-3 font-display text-3xl font-semibold tracking-normal sm:text-4xl">
             Encontrá tu próximo espacio
           </h2>
-          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-copy">
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-copy">
             Reuniones abiertas, espacios por edad y actividades de formación durante la semana.
           </p>
 
@@ -97,7 +97,7 @@ export default async function ReunionesPage() {
           <h2 className="mt-3 font-display text-3xl font-semibold tracking-normal sm:text-4xl">
             Momentos importantes del mes
           </h2>
-          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-copy">
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-copy">
             Espacios mensuales de oración, consagración y comunión como iglesia.
           </p>
           <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-2" data-stagger>
@@ -157,7 +157,7 @@ export default async function ReunionesPage() {
           <h2 className="mt-3 font-display text-2xl font-semibold tracking-normal">
             Novedades durante el año
           </h2>
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink/65">
+          <p className="mt-3 max-w-2xl text-base leading-relaxed text-ink/65">
             Compartimos semanas de oración, invitados especiales y actividades fuera del calendario fijo.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">

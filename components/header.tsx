@@ -162,7 +162,7 @@ export default function Header({
             href={firstVisit.href}
             className="whitespace-nowrap text-sm font-semibold text-brand-dark hover:text-ink"
           >
-            {firstVisit.label} <span className="text-ink/45">{firstVisit.prompt}</span>
+            {firstVisit.label} <span className="text-ink/60">{firstVisit.prompt}</span>
           </InteractiveLink>
           {transmissionStatus.kind === "live" ? (
             <ButtonLink key="live" href="/en-vivo" variant="onair" size="sm" className="!min-h-8 animate-[fadeIn_200ms_ease-out]">
@@ -182,7 +182,7 @@ export default function Header({
         <div className="ml-auto flex shrink-0 items-center xl:hidden">
           <button
           ref={menuButtonRef}
-          className="relative flex h-11 w-11 items-center justify-center border border-ink/20 bg-transparent transition duration-200 hover:border-ink/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink active:scale-[0.98]"
+          className="relative flex h-11 w-11 items-center justify-center border border-ink/20 bg-transparent transition duration-200 hover:border-ink/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink active:scale-[0.97]"
           onClick={() => (open ? closeMenu() : openMenu())}
           aria-label={open ? "Cerrar menú" : "Abrir menú"}
           aria-expanded={open}
@@ -225,7 +225,7 @@ export default function Header({
       </div>
 
       {isMenuMounted && (
-        <nav ref={menuRef} id="mobile-navigation" aria-label="Navegación principal" className={`fixed left-0 top-16 z-40 h-[calc(100svh-4rem)] w-screen overflow-y-auto border-t border-white/10 bg-ink xl:hidden ${isClosing ? "animate-[panelOut_240ms_cubic-bezier(0.22,1,0.36,1)_forwards]" : "animate-[panelIn_320ms_cubic-bezier(0.22,1,0.36,1)]"}`}>
+        <nav ref={menuRef} id="mobile-navigation" aria-label="Navegación principal" className={`fixed left-0 top-16 z-40 h-[calc(100svh-4rem)] w-screen overflow-y-auto border-t border-white/10 bg-ink xl:hidden ${isClosing ? "animate-[panelOut_240ms_var(--ease-out-strong)_forwards]" : "animate-[panelIn_320ms_var(--ease-out-strong)]"}`}>
           <div className="section flex min-h-full flex-col py-6">
             <div className="border-b border-white/10 pb-6">
               <p className="font-display text-2xl font-black uppercase tracking-normal">
@@ -263,10 +263,10 @@ export default function Header({
                       ? "text-brand-light"
                       : "text-white hover:text-brand-light"
                   }`}
-                  style={{ animation: `revealUp 380ms cubic-bezier(0.22, 1, 0.36, 1) ${100 + index * 45}ms forwards` }}
+                  style={{ animation: `revealUp 380ms var(--ease-out-strong) ${100 + index * 45}ms forwards` }}
                 >
                   <span className="flex items-center gap-4">
-                    <span className="w-6 text-xs font-semibold text-white/40">
+                    <span className="w-6 text-xs font-semibold text-white/60">
                       {String(index + 1).padStart(2, "0")}
                     </span>
                     <span className="font-display text-2xl font-bold uppercase tracking-normal">

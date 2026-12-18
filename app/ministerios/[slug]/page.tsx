@@ -75,7 +75,7 @@ export default async function MinistryPage({
             <span className="border border-ink/15 px-4 py-2 font-medium text-ink/60">{ministry.audience}</span>
           </div>
           {ministry.scheduleNote && (
-            <p className="mt-4 max-w-xl text-sm italic text-ink/50">
+            <p className="mt-4 max-w-xl text-sm italic text-ink/60">
               {ministry.scheduleNote}
             </p>
           )}

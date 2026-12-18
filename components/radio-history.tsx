@@ -8,7 +8,7 @@ export default function RadioHistory() {
   if (history.length === 0) return null;
 
   return (
-    <section className="section py-12 sm:py-16">
+    <section className="section py-16 sm:py-20">
       <div className="flex flex-col gap-2 border-b border-ink/10 pb-4 sm:flex-row sm:items-end sm:justify-between">
         <div className="min-w-0">
           <p className="eyebrow">Recientemente sonaron</p>
@@ -16,7 +16,7 @@ export default function RadioHistory() {
             Historial de emisión
           </h2>
         </div>
-        <span className="self-start text-[11px] font-semibold uppercase tracking-[0.14em] text-muted sm:self-auto sm:text-xs sm:normal-case sm:tracking-normal">
+        <span className="self-start text-xs font-semibold uppercase tracking-[0.14em] text-muted sm:self-auto sm:normal-case sm:tracking-normal">
           Últimos 5 temas
         </span>
       </div>

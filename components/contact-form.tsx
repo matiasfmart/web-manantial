@@ -22,7 +22,7 @@ export default function ContactForm({
 
   if (submitted) {
     return (
-      <div className={`border-y py-8 text-center animate-[revealUp_520ms_cubic-bezier(0.22,1,0.36,1)_forwards] ${isLight ? "border-ink/10" : "border-white/10"}`}>
+      <div className={`border-y py-8 text-center animate-[revealUp_520ms_var(--ease-out-strong)_forwards] ${isLight ? "border-ink/10" : "border-white/10"}`}>
         <p className="font-display text-2xl font-bold uppercase text-ink">
           ¡Gracias por escribirnos!
         </p>

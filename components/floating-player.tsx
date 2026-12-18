@@ -64,7 +64,7 @@ export default function FloatingPlayer({ churchInfo }: { churchInfo: ChurchInfo 
                 <span className="truncate font-display text-sm font-semibold leading-tight text-white sm:text-base">
                   {churchInfo.radioName}
                 </span>
-                <span className="inline-flex shrink-0 items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-white/70">
+                <span className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold uppercase tracking-[0.16em] text-white/70">
                   <span
                     className={`h-1.5 w-1.5 rounded-full ${
                       hasError
@@ -79,7 +79,7 @@ export default function FloatingPlayer({ churchInfo }: { churchInfo: ChurchInfo 
                 </span>
               </div>
 
-              <div className="block overflow-hidden text-[11px] text-white/60 sm:text-xs">
+              <div className="block overflow-hidden text-xs text-white/60">
                 {hasError ? (
                   <span className="truncate text-red-300">Tocá play para reintentar.</span>
                 ) : songDisplay ? (
@@ -112,7 +112,7 @@ export default function FloatingPlayer({ churchInfo }: { churchInfo: ChurchInfo 
             <button
               type="button"
               onClick={() => setIsSheetOpen(true)}
-              className="flex items-center gap-1 rounded border border-white/15 bg-white/5 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-white/80 transition hover:border-white/30 hover:bg-white/10"
+              className="flex items-center gap-1 rounded border border-white/15 bg-white/5 px-2.5 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-white/80 transition hover:border-white/30 hover:bg-white/10"
             >
               <MaximizeIcon className="h-3.5 w-3.5 text-white/60" />
               <span className="hidden sm:inline">Detalles</span>
@@ -120,7 +120,7 @@ export default function FloatingPlayer({ churchInfo }: { churchInfo: ChurchInfo 
 
             <Link
               href="/radio"
-              className="hidden text-[10px] font-semibold uppercase tracking-[0.14em] text-white/60 transition hover:text-white md:inline-block"
+              className="hidden text-xs font-semibold uppercase tracking-[0.14em] text-white/60 transition hover:text-white md:inline-block"
             >
               Página de Radio →
             </Link>
@@ -131,7 +131,7 @@ export default function FloatingPlayer({ churchInfo }: { churchInfo: ChurchInfo 
       {isSheetOpen && (
         <div className={`fixed inset-0 z-50 flex items-end justify-center bg-black/70 backdrop-blur-sm ${isSheetClosing ? "animate-[fadeOut_200ms_ease-out_forwards]" : "animate-[fadeIn_200ms_ease-out]"}`}>
           <div
-            className={`relative w-full max-w-md rounded-t-[28px] border-t border-white/20 bg-[#141718] p-5 text-white shadow-2xl ${isSheetClosing ? "animate-[sheetOut_220ms_cubic-bezier(0.22,1,0.36,1)_forwards]" : "animate-[slideUp_280ms_cubic-bezier(0.22,1,0.36,1)]"}`}
+            className={`relative w-full max-w-md rounded-t-[28px] border-t border-white/20 bg-[#141718] p-5 text-white shadow-2xl ${isSheetClosing ? "animate-[sheetOut_220ms_var(--ease-out-strong)_forwards]" : "animate-[slideUp_280ms_var(--ease-out-strong)]"}`}
             onClick={(e) => e.stopPropagation()}
             onAnimationEnd={(e) => {
               if (isSheetClosing && e.target === e.currentTarget) {
@@ -143,7 +143,7 @@ export default function FloatingPlayer({ churchInfo }: { churchInfo: ChurchInfo 
             <div className="flex items-center justify-between border-b border-white/10 pb-4">
               <div className="flex items-center gap-2">
                 <span className="h-2 w-2 rounded-full bg-brand-light" />
-                <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-white/70">
+                <span className="text-xs font-bold uppercase tracking-[0.18em] text-white/70">
                   Reproductor
                 </span>
               </div>
@@ -158,7 +158,7 @@ export default function FloatingPlayer({ churchInfo }: { churchInfo: ChurchInfo 
             </div>
 
             <div className="mt-5 text-center">
-              <span className="rounded-full border border-white/20 bg-white/5 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-white/80">
+              <span className="rounded-full border border-white/20 bg-white/5 px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-white/80">
                 {churchInfo.radioDialFm}
               </span>
               <h3 className="mt-3 font-display text-3xl font-black uppercase tracking-normal">
@@ -167,12 +167,12 @@ export default function FloatingPlayer({ churchInfo }: { churchInfo: ChurchInfo 
             </div>
 
             <div className="mt-5 rounded-[22px] border border-white/15 bg-white/[0.06] p-4 backdrop-blur-md">
-              <div className="flex items-center justify-between text-[10px] font-semibold uppercase tracking-[0.18em] text-white/50">
+              <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-[0.18em] text-white/60">
                 <span className="inline-flex items-center gap-1.5 text-white/80">
                   <SignalIcon className="h-3.5 w-3.5 text-brand" />
                   Al aire ahora
                 </span>
-                <span className="rounded bg-white/10 px-2 py-0.5 font-mono text-[10px] text-white/70">
+                <span className="rounded bg-white/10 px-2 py-0.5 font-mono text-xs text-white/70">
                   192 kbps HD
                 </span>
               </div>
@@ -224,7 +224,7 @@ export default function FloatingPlayer({ churchInfo }: { churchInfo: ChurchInfo 
                 href={`https://wa.me/?text=${shareText}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 py-2.5 text-[11px] font-semibold text-white transition hover:bg-white/15"
+                className="flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 py-2.5 text-xs font-semibold text-white transition hover:bg-white/15"
               >
                 <ShareIcon className="h-4 w-4 text-white/70" />
                 Compartir por WA
@@ -233,7 +233,7 @@ export default function FloatingPlayer({ churchInfo }: { churchInfo: ChurchInfo 
               <Link
                 href="/radio"
                 onClick={closeSheet}
-                className="flex items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/10 py-2.5 text-[11px] font-semibold text-white transition hover:bg-white/20"
+                className="flex items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/10 py-2.5 text-xs font-semibold text-white transition hover:bg-white/20"
               >
                 Página de Radio →
               </Link>

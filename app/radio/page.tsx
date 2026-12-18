@@ -62,7 +62,7 @@ export default async function RadioPage() {
             <span>El culto de los domingos se transmite en vivo también por acá</span>
           </div>
 
-          <p className="mt-7 max-w-2xl border-l border-ink/15 pl-4 text-sm italic text-ink/50">
+          <p className="mt-7 max-w-2xl border-l border-ink/15 pl-4 text-sm italic text-ink/60">
             &quot;Así que la fe es por el oír, y el oír, por la palabra de Dios.&quot; — Romanos 10:17
           </p>
         </div>
@@ -91,10 +91,10 @@ export default async function RadioPage() {
       <section className="bg-white py-16 text-ink sm:py-20">
         <div className="section">
           <p className="eyebrow">Programación</p>
-          <h2 className="mt-3 font-display text-3xl font-bold uppercase tracking-normal sm:text-4xl">
+          <h2 className="mt-3 font-display text-3xl font-semibold tracking-normal sm:text-4xl">
             Así suena nuestra semana
           </h2>
-          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-copy">
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-copy">
             Elegí un día para conocer la programación. El bloque marcado como Ahora corresponde al horario vigente en Buenos Aires.
           </p>
           <RadioScheduleTabs schedule={radioSchedule} initialDay={currentDay} currentProgram={currentProgram} />

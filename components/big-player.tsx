@@ -107,7 +107,7 @@ export default function BigPlayer({ churchInfo }: { churchInfo: ChurchInfo }) {
             <div className={`mt-6 rounded-[24px] border p-5 shadow-[0_18px_40px_rgba(0,0,0,0.04)] backdrop-blur-sm transition ${
               isNight ? "border-white/15 bg-white/[0.06] text-white" : "border-ink/10 bg-white/90 text-ink"
             }`}>
-              <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-muted">
+              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-muted">
                 <span className={`inline-flex items-center gap-1.5 ${isNight ? "text-white/80" : "text-ink/80"}`}>
                   <SignalIcon className="h-3.5 w-3.5 text-brand" />
                   Al aire ahora
@@ -137,7 +137,7 @@ export default function BigPlayer({ churchInfo }: { churchInfo: ChurchInfo }) {
               </div>
 
               {listenersData && listenersData.locations.length > 0 && (
-                <p className={`mt-3 border-t pt-2.5 text-xs font-medium ${isNight ? "border-white/10 text-white/50" : "border-ink/10 text-ink/50"}`}>
+                <p className={`mt-3 border-t pt-2.5 text-xs font-medium ${isNight ? "border-white/10 text-white/50" : "border-ink/10 text-ink/60"}`}>
                   Oyentes conectados desde: {listenersData.locations.map((l: ListenerLocation) => (l.city ? `${l.city}, ${l.country}` : l.country)).slice(0, 5).join(" · ")}
                 </p>
               )}

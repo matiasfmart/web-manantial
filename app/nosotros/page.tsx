@@ -105,7 +105,7 @@ export default async function NosotrosPage() {
                   <p className="font-display text-lg font-bold uppercase leading-tight tracking-normal text-ink">
                     {member.displayName}
                   </p>
-                  <p className="mt-1 text-xs uppercase tracking-wide text-ink/40">
+                  <p className="mt-1 text-xs uppercase tracking-wide text-ink/60">
                     {member.role}
                   </p>
                 </div>

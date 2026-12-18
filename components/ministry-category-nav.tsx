@@ -25,7 +25,7 @@ export default function MinistryCategoryNav() {
             key={category.id}
             type="button"
             onClick={() => goToCategory(category.id)}
-            className={`relative border px-4 py-2 text-sm font-medium transition duration-300 after:absolute after:inset-x-3 after:bottom-1 after:h-px after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-300 after:ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-px hover:border-ink/55 hover:after:scale-x-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand active:translate-y-0 active:scale-[0.98] ${
+            className={`relative border px-4 py-2 text-sm font-medium transition duration-300 after:absolute after:inset-x-3 after:bottom-1 after:h-px after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-300 after:ease-out-strong hover:-translate-y-px hover:border-ink/55 hover:after:scale-x-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand active:translate-y-0 active:scale-[0.97] ${
               active === category.id ? "border-ink text-ink after:scale-x-100" : "border-ink/20 text-ink/70"
             }`}
           >

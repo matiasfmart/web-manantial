@@ -36,7 +36,7 @@ export function RadioPlayButton({
       onClick={toggle}
       aria-label={isPlaying ? "Pausar radio" : label}
       disabled={isLoading}
-      className={`play-control ${isPlaying ? "is-playing play-control-glow" : ""} relative flex shrink-0 items-center justify-center rounded-full transition hover:scale-105 active:scale-95 disabled:cursor-wait disabled:opacity-80 ${playButtonSize[size]} ${
+      className={`play-control ${isPlaying ? "is-playing play-control-glow" : ""} relative flex shrink-0 items-center justify-center rounded-full transition hover:scale-105 active:scale-[0.97] disabled:cursor-wait disabled:opacity-80 ${playButtonSize[size]} ${
         isDark
           ? "bg-white text-ink hover:bg-white/90"
           : "bg-ink text-white hover:bg-carbon"
@@ -74,7 +74,7 @@ export function RadioStatus({
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider transition-colors duration-300 ${
+      className={`inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider transition-colors duration-300 ${
         hasError ? "text-red-400" : isDark ? "text-white/70" : "text-ink/65"
       }`}
     >

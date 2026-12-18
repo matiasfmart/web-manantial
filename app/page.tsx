@@ -92,19 +92,19 @@ export default async function HomePage() {
         <div className="absolute inset-0 bg-radial-fade" />
 
         <div className="section relative z-10 py-32">
-          <p className="eyebrow !text-white/60 opacity-0 animate-[revealUp_560ms_cubic-bezier(0.22,1,0.36,1)_120ms_forwards]">{churchInfo.home.heroKicker} · Villa Lugano</p>
-          <h1 className="mt-6 max-w-4xl opacity-0 animate-[revealUp_660ms_cubic-bezier(0.22,1,0.36,1)_260ms_forwards] font-display font-display-emphasis text-6xl font-semibold leading-[0.98] tracking-normal text-white sm:text-7xl lg:text-8xl">
+          <p className="eyebrow !text-white/60 opacity-0 animate-[revealUp_560ms_var(--ease-out-strong)_120ms_forwards]">{churchInfo.home.heroKicker} · Villa Lugano</p>
+          <h1 className="mt-6 max-w-4xl opacity-0 animate-[revealUp_660ms_var(--ease-out-strong)_260ms_forwards] font-display font-display-emphasis text-6xl font-semibold leading-[0.98] tracking-normal text-white sm:text-7xl lg:text-8xl">
             {churchInfo.home.heroTitle}
           </h1>
-          <p className="mt-8 max-w-xl opacity-0 animate-[revealUp_620ms_cubic-bezier(0.22,1,0.36,1)_420ms_forwards] text-lg leading-relaxed text-white/70">
+          <p className="mt-8 max-w-xl opacity-0 animate-[revealUp_620ms_var(--ease-out-strong)_420ms_forwards] text-lg leading-relaxed text-white/70">
             {churchInfo.home.heroText}
           </p>
-          <div className="mt-10 flex flex-wrap gap-4 opacity-0 animate-[revealUp_520ms_cubic-bezier(0.22,1,0.36,1)_560ms_forwards]">
+          <div className="mt-10 flex flex-wrap gap-4 opacity-0 animate-[revealUp_520ms_var(--ease-out-strong)_560ms_forwards]">
             <ButtonLink href="/reuniones" variant="primary" tone="dark">
               Ver horarios
             </ButtonLink>
           </div>
-          <div className="mt-6 flex flex-wrap gap-x-5 gap-y-3 opacity-0 animate-[revealUp_460ms_cubic-bezier(0.22,1,0.36,1)_680ms_forwards]">
+          <div className="mt-6 flex flex-wrap gap-x-5 gap-y-3 opacity-0 animate-[revealUp_460ms_var(--ease-out-strong)_680ms_forwards]">
             <InteractiveLink href="/primera-vez" className="text-sm font-medium text-white/80 hover:text-white">¿Es tu primera vez? Empezá acá</InteractiveLink>
             <InteractiveLink href="/radio" className="text-sm font-medium text-white/70 hover:text-white">Escuchar radio</InteractiveLink>
           </div>
@@ -113,7 +113,7 @@ export default async function HomePage() {
 
       {nextPublicGathering && (
         <section className="bg-mist py-10 text-ink sm:py-12">
-          <div className="section border-y border-ink/15 px-5 py-6 sm:flex sm:items-end sm:justify-between sm:px-8 sm:py-7">
+          <div className="section border-y border-ink/15 py-6 sm:flex sm:items-end sm:justify-between sm:py-7">
             <div>
               <p className="eyebrow">Próxima reunión</p>
               <time className="mt-3 block font-display font-display-emphasis text-3xl font-semibold text-ink sm:text-4xl">
@@ -147,8 +147,8 @@ export default async function HomePage() {
             />
           </div>
           <div className="order-1 lg:order-2">
-            <p className="eyebrow">Bienvenido a casa</p>
-            <h2 className="mt-4 font-display text-4xl font-semibold tracking-normal text-ink sm:text-5xl">
+              <p className="eyebrow">Bienvenido a casa</p>
+            <h2 className="mt-3 font-display text-4xl font-semibold tracking-normal text-ink sm:text-5xl">
               {churchInfo.home.welcomeTitle}
             </h2>
             <p className="mt-6 max-w-lg text-ink/60">
@@ -158,7 +158,7 @@ export default async function HomePage() {
               {churchInfo.home.stats.map(([n, l]) => (
                 <div key={l}>
                   <p className="font-display font-display-emphasis text-4xl font-semibold text-brand-dark"><AnimatedCounter value={n} /></p>
-                  <p className="mt-1 text-xs uppercase tracking-wide text-ink/50">{l}</p>
+                  <p className="mt-1 text-xs uppercase tracking-wide text-ink/60">{l}</p>
                 </div>
               ))}
             </div>
@@ -215,7 +215,7 @@ export default async function HomePage() {
       <section className="bg-ink py-16 text-white sm:py-20">
         <div className="section">
           <p className="eyebrow !text-white/55">Online</p>
-          <h2 className="mt-4 font-display text-4xl font-semibold tracking-normal sm:text-5xl">
+          <h2 className="mt-3 font-display text-4xl font-semibold tracking-normal sm:text-5xl">
             Radio y transmisiones en vivo
           </h2>
           <p className="mt-6 max-w-xl text-white/65">
@@ -246,7 +246,7 @@ export default async function HomePage() {
           <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
             <div>
               <p className="eyebrow">Vida en comunidad</p>
-              <h2 className="mt-4 font-display text-4xl font-semibold tracking-normal text-ink sm:text-5xl">
+              <h2 className="mt-3 font-display text-4xl font-semibold tracking-normal text-ink sm:text-5xl">
                 Ministerios destacados
               </h2>
             </div>
@@ -275,11 +275,11 @@ export default async function HomePage() {
         <div className="grid grid-cols-1 overflow-hidden border-y border-ink/10 lg:grid-cols-2">
           <div className="p-6 sm:p-8 lg:p-10">
             <p className="eyebrow">Te esperamos</p>
-            <h2 className="mt-4 font-display text-3xl font-semibold tracking-normal sm:text-4xl">
+            <h2 className="mt-3 font-display text-3xl font-semibold tracking-normal sm:text-4xl">
               {churchInfo.auditoriumName}
             </h2>
             <p className="mt-4 text-ink/65">{churchInfo.address}</p>
-            <p className="mt-2 text-sm italic text-ink/45">
+            <p className="mt-2 text-sm italic text-ink/60">
               {churchInfo.historicNote}
             </p>
             <div className="mt-8 flex flex-wrap gap-4">

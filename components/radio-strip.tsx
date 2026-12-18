@@ -50,7 +50,7 @@ export default function RadioStrip({
           <RadioPlayButton tone={isDark ? "dark" : "light"} label="Escuchar Radio Maranata" />
 
           <div className="min-w-0">
-            <p className={`text-[11px] font-semibold uppercase tracking-widest ${isDark ? "text-white/45" : "text-ink/45"}`}>
+            <p className={`text-xs font-semibold uppercase tracking-widest ${isDark ? "text-white/55" : "text-ink/60"}`}>
               {churchInfo.radioDialFm} · Audio en vivo 24 h
             </p>
             <div className="flex flex-wrap items-center gap-2">
@@ -71,7 +71,7 @@ export default function RadioStrip({
         <div className="border-t border-white/10 pt-4 sm:border-l sm:border-t-0 sm:pl-6 sm:pt-0">
           {currentProgram ? (
             <p className={`text-sm ${isDark ? "text-white/65" : "text-ink/65"}`}>
-              <span className={`block text-[11px] font-semibold uppercase tracking-widest ${isDark ? "text-white/45" : "text-ink/45"}`}>Ahora en radio</span>
+              <span className={`block text-xs font-semibold uppercase tracking-widest ${isDark ? "text-white/55" : "text-ink/60"}`}>Ahora en radio</span>
               <span className="mt-1 block font-medium">{currentProgram.program}</span>
             </p>
           ) : (

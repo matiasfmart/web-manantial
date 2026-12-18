@@ -117,10 +117,10 @@ export default async function EnVivoPage() {
       <section className="bg-white py-16 text-ink sm:py-20">
         <div className="section">
           <p className="eyebrow">Próximas transmisiones</p>
-          <h2 className="mt-4 font-display text-3xl font-semibold tracking-normal sm:text-4xl">
+          <h2 className="mt-3 font-display text-3xl font-semibold tracking-normal sm:text-4xl">
             {nextTransmission ? "Cuándo volvemos a encontrarnos" : "Seguinos para próximos anuncios"}
           </h2>
-          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-copy">
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-copy">
             {nextTransmission
               ? "Estas reuniones están previstas para transmitirse por YouTube. Los horarios pueden actualizarse desde la agenda de la iglesia."
               : "Los próximos encuentros transmitidos se anuncian en nuestro canal de YouTube y en la agenda de la iglesia."}
