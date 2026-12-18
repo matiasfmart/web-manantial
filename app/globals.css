@@ -4,6 +4,7 @@
 
 :root {
   color-scheme: light;
+  --ease-out-strong: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 html {
@@ -136,6 +137,24 @@ body {
   }
 }
 
+@keyframes sheetOut {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
 @keyframes fadeIn {
   from {
     opacity: 0;
@@ -169,15 +188,6 @@ body {
   }
 }
 
-@keyframes playGlow {
-  0%,
-  100% {
-    box-shadow: 0 0 0 0 rgba(15, 76, 129, 0.35);
-  }
-  50% {
-    box-shadow: 0 0 0 8px rgba(15, 76, 129, 0);
-  }
-}
 
 [data-reveal].motion-pending {
   opacity: 0;
@@ -250,11 +260,11 @@ body {
 }
 
 .play-control:not(.is-playing)::after {
-  animation: invitePulse 2.6s ease-in-out infinite;
+  animation: invitePulse 2.6s cubic-bezier(0.22, 1, 0.36, 1) 3;
 }
 
 .play-control-glow {
-  animation: playGlow 2.4s ease-in-out infinite;
+  box-shadow: 0 0 0 4px rgba(15, 76, 129, 0.25);
 }
 
 @keyframes marqueeScroll {
@@ -344,11 +354,11 @@ body {
   }
 
   .btn-secondary {
-    @apply relative inline-flex items-center justify-center gap-2 border border-ink/20 bg-transparent px-5 py-2.5 text-sm font-medium tracking-wide text-ink transition duration-300 after:absolute after:inset-x-4 after:bottom-1.5 after:h-px after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-[620ms] after:ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-px hover:border-ink/55 hover:text-ink hover:after:scale-x-100 active:translate-y-0 active:scale-[0.98];
+    @apply relative inline-flex items-center justify-center gap-2 border border-ink/20 bg-transparent px-5 py-2.5 text-sm font-medium tracking-wide text-ink transition duration-300 after:absolute after:inset-x-4 after:bottom-1.5 after:h-px after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-300 after:ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-px hover:border-ink/55 hover:text-ink hover:after:scale-x-100 active:translate-y-0 active:scale-[0.98];
   }
 
   .btn-secondary-dark {
-    @apply relative inline-flex items-center justify-center gap-2 border border-white/30 bg-transparent px-5 py-2.5 text-sm font-medium text-white transition duration-300 after:absolute after:inset-x-4 after:bottom-1.5 after:h-px after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-[620ms] after:ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-px hover:border-white/70 hover:text-white hover:after:scale-x-100 active:translate-y-0 active:scale-[0.98];
+    @apply relative inline-flex items-center justify-center gap-2 border border-white/30 bg-transparent px-5 py-2.5 text-sm font-medium text-white transition duration-300 after:absolute after:inset-x-4 after:bottom-1.5 after:h-px after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-300 after:ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-px hover:border-white/70 hover:text-white hover:after:scale-x-100 active:translate-y-0 active:scale-[0.98];
   }
 
   .stream-cta {
@@ -369,12 +379,15 @@ body {
 
   .stream-cta::after,
   .stream-cta-dark::after {
-    animation: onAirScan 3.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    opacity: 0;
+    transform: scaleX(0);
   }
 
   .stream-cta:hover::after,
-  .stream-cta-dark:hover::after {
-    animation-duration: 1.8s;
+  .stream-cta-dark:hover::after,
+  .stream-cta:focus-visible::after,
+  .stream-cta-dark:focus-visible::after {
+    animation: onAirScan 1.8s cubic-bezier(0.22, 1, 0.36, 1) 1;
   }
 }
 
@@ -385,7 +398,7 @@ body {
     scroll-behavior: auto !important;
     animation-duration: 1ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 1ms !important;
+    transition-property: color, background-color, border-color, opacity, fill, stroke, outline-color, text-decoration-color !important;
   }
 
   [data-reveal],
@@ -400,10 +413,18 @@ body {
   .motion-scale-in,
   .play-control.is-playing::after,
   .play-control:not(.is-playing)::after,
-  .play-control-glow,
   .stream-cta::after,
   .stream-cta-dark::after {
     animation: none !important;
+  }
+
+  .animate-marquee-scroll {
+    animation: none !important;
+    white-space: normal;
+  }
+
+  .animate-marquee-scroll > [aria-hidden="true"] {
+    display: none;
   }
 }
 

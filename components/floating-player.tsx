@@ -10,6 +10,8 @@ import { AudioBars, RadioPlayButton, VolumeControl } from "./radio-controls";
 export default function FloatingPlayer({ churchInfo }: { churchInfo: ChurchInfo }) {
   const { isPlaying, isLoading, hasError, currentSong, listenersData } = useRadio();
   const [isSheetOpen, setIsSheetOpen] = useState(false);
+  const [isSheetClosing, setIsSheetClosing] = useState(false);
+  const closeSheet = () => setIsSheetClosing(true);
   const titleTrackRef = useRef<HTMLSpanElement>(null);
   const [isTitleOverflowing, setIsTitleOverflowing] = useState(false);
 
@@ -84,16 +86,19 @@ export default function FloatingPlayer({ churchInfo }: { churchInfo: ChurchInfo 
                   <span className="inline-flex min-w-0 max-w-full items-center gap-1.5 overflow-hidden">
                     <MusicNoteIcon className="h-3 w-3 shrink-0 text-white/50" />
                     <span ref={titleTrackRef} className="min-w-0 max-w-full overflow-hidden">
-                      {isTitleOverflowing ? (
-                        <span className="block overflow-hidden whitespace-nowrap">
-                          <span className="animate-marquee-scroll inline-flex gap-8 font-medium text-white/90">
-                            <span>{songDisplay}</span>
-                            <span aria-hidden="true">{songDisplay}</span>
+                      {/* key remounts on song change so the fade replays */}
+                      <span key={songDisplay} className="block min-w-0 animate-[fadeIn_200ms_ease-out]">
+                        {isTitleOverflowing ? (
+                          <span className="block overflow-hidden whitespace-nowrap">
+                            <span className="animate-marquee-scroll inline-flex gap-8 font-medium text-white/90">
+                              <span>{songDisplay}</span>
+                              <span aria-hidden="true">{songDisplay}</span>
+                            </span>
                           </span>
-                        </span>
-                      ) : (
-                        <span className="block truncate font-medium text-white/90">{songDisplay}</span>
-                      )}
+                        ) : (
+                          <span className="block truncate font-medium text-white/90">{songDisplay}</span>
+                        )}
+                      </span>
                     </span>
                   </span>
                 ) : (
@@ -124,10 +129,16 @@ export default function FloatingPlayer({ churchInfo }: { churchInfo: ChurchInfo 
       </div>
 
       {isSheetOpen && (
-        <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/70 backdrop-blur-sm animate-[fadeIn_200ms_ease-out]">
+        <div className={`fixed inset-0 z-50 flex items-end justify-center bg-black/70 backdrop-blur-sm ${isSheetClosing ? "animate-[fadeOut_200ms_ease-out_forwards]" : "animate-[fadeIn_200ms_ease-out]"}`}>
           <div
-            className="relative w-full max-w-md rounded-t-[28px] border-t border-white/20 bg-[#141718] p-5 text-white shadow-2xl animate-[slideUp_280ms_cubic-bezier(0.16,1,0.3,1)]"
+            className={`relative w-full max-w-md rounded-t-[28px] border-t border-white/20 bg-[#141718] p-5 text-white shadow-2xl ${isSheetClosing ? "animate-[sheetOut_220ms_cubic-bezier(0.22,1,0.36,1)_forwards]" : "animate-[slideUp_280ms_cubic-bezier(0.22,1,0.36,1)]"}`}
             onClick={(e) => e.stopPropagation()}
+            onAnimationEnd={(e) => {
+              if (isSheetClosing && e.target === e.currentTarget) {
+                setIsSheetOpen(false);
+                setIsSheetClosing(false);
+              }
+            }}
           >
             <div className="flex items-center justify-between border-b border-white/10 pb-4">
               <div className="flex items-center gap-2">
@@ -138,7 +149,7 @@ export default function FloatingPlayer({ churchInfo }: { churchInfo: ChurchInfo 
               </div>
               <button
                 type="button"
-                onClick={() => setIsSheetOpen(false)}
+                onClick={closeSheet}
                 className="rounded-full border border-white/10 bg-white/5 p-1.5 text-white/70 transition hover:bg-white/15 hover:text-white"
                 aria-label="Cerrar reproductor"
               >
@@ -221,7 +232,7 @@ export default function FloatingPlayer({ churchInfo }: { churchInfo: ChurchInfo 
 
               <Link
                 href="/radio"
-                onClick={() => setIsSheetOpen(false)}
+                onClick={closeSheet}
                 className="flex items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/10 py-2.5 text-[11px] font-semibold text-white transition hover:bg-white/20"
               >
                 Página de Radio →

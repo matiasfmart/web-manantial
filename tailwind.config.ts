@@ -5,8 +5,14 @@ const config: Config = {
     "./app/**/*.{ts,tsx}",
     "./components/**/*.{ts,tsx}",
   ],
+  future: {
+    hoverOnlyWhenSupported: true,
+  },
   theme: {
     extend: {
+      transitionTimingFunction: {
+        "out-strong": "cubic-bezier(0.22, 1, 0.36, 1)",
+      },
       colors: {
         ink: "#101314",
         carbon: "#252a2b",

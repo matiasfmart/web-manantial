@@ -46,7 +46,7 @@ export default function ContactForm({
   const labelClass = `mb-2 block text-xs font-semibold uppercase tracking-wide ${
     isLight ? "text-ink/60" : "text-white/60"
   }`;
-  const inputClass = `w-full border px-4 py-3 text-sm outline-none transition duration-200 focus:-translate-y-0.5 focus:border-brand focus:bg-white/95 ${
+  const inputClass = `w-full border px-4 py-3 text-sm outline-none transition duration-200 focus:border-brand focus:bg-white/95 ${
     isLight ? "border-ink/15 bg-white text-ink" : "border-white/15 bg-ink text-white focus:bg-white/5"
   }`;
 

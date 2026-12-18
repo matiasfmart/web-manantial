@@ -165,12 +165,12 @@ export default function Header({
             {firstVisit.label} <span className="text-ink/45">{firstVisit.prompt}</span>
           </InteractiveLink>
           {transmissionStatus.kind === "live" ? (
-            <ButtonLink href="/en-vivo" variant="onair" size="sm" className="!min-h-8">
+            <ButtonLink key="live" href="/en-vivo" variant="onair" size="sm" className="!min-h-8 animate-[fadeIn_200ms_ease-out]">
               <BadgeDot tone="onair" pulse />
               En vivo
             </ButtonLink>
           ) : (
-            <ButtonLink href="/en-vivo" variant="secondary" size="sm" className="!min-h-8">
+            <ButtonLink key="idle" href="/en-vivo" variant="secondary" size="sm" className="!min-h-8 animate-[fadeIn_200ms_ease-out]">
               {transmissionStatus.kind === "latest" ? "Última reunión" : "YouTube"}
             </ButtonLink>
           )}
